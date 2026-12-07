@@ -62,6 +62,8 @@ def main():
     ax.set_ylabel("Indulási időköz [s]")
     ax.grid(alpha=0.3)
     fig.tight_layout()
+    fig.savefig(f"headway_{stop_id}_{args.traffic_mode}{suffix}.png",
+                dpi=300, bbox_inches="tight")   
     plt.show(block=True)
 
 
