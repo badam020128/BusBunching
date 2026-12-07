@@ -4,15 +4,23 @@ from statistics import mean, pstdev
 
 ROOT = Path(__file__).resolve().parent
 
-RUNS = {
-    "Baseline": "stop_metrics_notraffic.csv",
-    "Speed control": "stop_metrics_notraffic_control.csv",
-    "Holding only": "stop_metrics_notraffic_holding.csv",
-    "Speed + holding": "stop_metrics_notraffic_control_holding.csv",
+MODES = {
+    "Baseline": "",
+    "Speed control": "_control",
+    "Holding only": "_holding",
+    "Speed + holding": "_control_holding",
 }
 
-print(f"{'Mode':<18} {'Departures':>10} {'Mean [s]':>10} "
-      f"{'SD [s]':>9} {'Max [s]':>9} {'<30 s [%]':>10}")
+RUNS = {
+    f"{traffic_mode} / {label}": f"stop_metrics_{traffic_mode}{suffix}.csv"
+    for traffic_mode in ("notraffic", "traffic")
+    for label, suffix in MODES.items()
+}
+
+print(
+    f"{'Mode':<30} {'Departures':>10} {'Mean [s]':>10} "
+    f"{'SD [s]':>9} {'Max [s]':>9} {'<30 s [%]':>10}"
+)
 
 for mode, filename in RUNS.items():
     path = ROOT / filename
@@ -27,5 +35,7 @@ for mode, filename in RUNS.items():
         raise SystemExit(f"Nincs mérhető headway: {filename}")
 
     short_pct = 100 * sum(gap < 30 for gap in headways) / len(headways)
-    print(f"{mode:<18} {len(rows):>10} {mean(headways):>10.1f} "
-          f"{pstdev(headways):>9.1f} {max(headways):>9.1f} {short_pct:>10.1f}")
+    print(
+        f"{mode:<30} {len(rows):>10} {mean(headways):>10.1f} "
+        f"{pstdev(headways):>9.1f} {max(headways):>9.1f} {short_pct:>10.1f}"
+    )

@@ -28,4 +28,8 @@ python plot_headway.py [traffic|notraffic] [stop] [--control] [--holding]
 example:
 python plot_headway.py notraffic 0 --control --holding
 
+After generating all eight stop metrics CSVs, print the summary across all
+eight stops:
+python compare_headways.py
+
 Use the same traffic mode and control flags for the simulation and the plot. The `--` flags can appear in any order. Keep each value directly after its flag, and put the traffic mode before the stop index.
